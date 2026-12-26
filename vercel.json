@@ -1,0 +1,35 @@
+{
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/auth/its/:name",
+      "destination": "/api/auth?route=its-:name"
+    },
+    {
+      "source": "/api/auth/:name",
+      "destination": "/api/auth?route=:name"
+    },
+    {
+      "source": "/api/push/:name",
+      "destination": "/api/push?route=:name"
+    },
+    {
+      "source": "/api/voice/:name",
+      "destination": "/api/voice?route=:name"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/push?route=cron&all=1",
+      "schedule": "0 13 * * *"
+    }
+  ],
+  "functions": {
+    "api/voice.ts": {
+      "maxDuration": 60
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "lisan-ud-dawat",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "review-sheet": "esbuild scripts/export-review-sheet.ts --bundle --platform=node --outfile=node_modules/.cache/export.cjs --log-level=error --define:import.meta.glob=__glob '--banner:js=var __glob=()=>({});' && node node_modules/.cache/export.cjs",
+    "recording-list": "esbuild scripts/export-recording-list.ts --bundle --platform=node --outfile=node_modules/.cache/rec.cjs --log-level=error --define:import.meta.glob=__glob '--banner:js=var __glob=()=>({});' && node node_modules/.cache/rec.cjs",
+    "ai-voices": "esbuild scripts/make-ai-voices.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/aivoices.mjs --log-level=error --define:import.meta.glob=__glob '--banner:js=var __glob=()=>({});' && node node_modules/.cache/aivoices.mjs",
+    "single-file": "node scripts/single-file.mjs",
+    "android": "VITE_APK=1 node scripts/single-file.mjs && bash android/build-apk.sh"
+  },
+  "dependencies": {
+    "@types/three": "^0.169.0",
+    "@types/web-push": "^3.6.4",
+    "jose": "^6.2.16",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.169.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5"
+  }
+}
